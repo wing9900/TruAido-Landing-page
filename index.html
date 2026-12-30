@@ -2969,8 +2969,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   // Demo line: the call button only works once the text consent box is checked.
   // DEMO_LINE_LIVE stays false until the toll-free number (data-tel on the button)
   // is verified for texting. Set it to true to turn the button on.
-  var DEMO_LINE_LIVE = true;
+  // Dec 29, 2026: false, the toll-free number is off, so the whole demo box is hidden.
+  var DEMO_LINE_LIVE = false;
   (function () {
+    if (!DEMO_LINE_LIVE) { var demoBox = document.querySelector('.demo'); if (demoBox) demoBox.hidden = true; return; }
     var box = document.getElementById('demoConsent');
     var call = document.getElementById('demoCall');
     var status = document.getElementById('demoStatus');
