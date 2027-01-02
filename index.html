@@ -2967,11 +2967,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <script>
   // Demo line: the call button only works once the text consent box is checked.
-  // TO BRING THE DEMO CALL BACK (Bob wants this once he has a new working number):
+  // TO BRING THE DEMO CALL BACK, once there is a new working number:
   //   1. Put the new number in data-tel on the "Call the Demo Line" button (search for demoCall), like +15551234567.
   //   2. Change DEMO_LINE_LIVE below to true. That shows the demo box and every piece marked class="demo-only".
   //   3. Call it from a cell phone first and make sure the text comes back.
-  // Off since Dec 29, 2026, because the toll-free number stopped working.
+  // Off since Dec 29, 2026.
   var DEMO_LINE_LIVE = false;
   (function () {
     if (DEMO_LINE_LIVE) document.querySelectorAll('.demo-only').forEach(function (el) { el.hidden = false; });
