@@ -2866,7 +2866,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="eyebrow">Why TruAido</div>
     <h2 class="sec">No mystery, no lock-in, no waiting.</h2>
     <div class="why-grid">
-      <div class="why"><div class="k">Live</div><h4>See it work before you pay</h4><p>The video shows the real system and the demo line texts you back when you call it. Judge the product, not the promises.</p></div>
+      <div class="why"><div class="k">Live</div><h4>See it work before you pay</h4><p>The video shows the real system<span class="demo-only" hidden> and the demo line texts you back when you call it</span>. Judge the product, not the promises.</p></div>
       <div class="why"><div class="k">Backed</div><h4>A guarantee with teeth</h4><p>30 days risk-free, then free after 90 if it hasn't paid for itself. The risk sits on our side of the table.</p></div>
       <div class="why"><div class="k">$297</div><h4>The price is on the page</h4><p>No quote games, no surprise invoices, no contract holding you hostage. What you see is what it costs.</p></div>
       <div class="why"><div class="k">Week 1</div><h4>Working in week one</h4><p>Your past customer campaign goes out before your website is even finished. The system starts working in days, not months.</p></div>
@@ -2875,7 +2875,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="verify">
         <h4>Check any of this yourself</h4>
         <ul>
-          <li><b>Call the demo.</b>Call the demo line on this page, then hang up. It texts you back in seconds. That's the same speed your customers get, and we'll set the timing to whatever works for you.</li>
+          <li class="demo-only" hidden><b>Call the demo.</b>Call the demo line on this page, then hang up. It texts you back in seconds. That's the same speed your customers get, and we'll set the timing to whatever works for you.</li>
           <li><b>Watch the lead log.</b>Every lead is logged where you and we both see it, so the guarantee is measured in real numbers, not our word.</li>
           <li><b>Keep the exit open.</b>Month to month, cancel anytime. We have to re-earn the $297 every single month.</li>
           <li><b>Your name on the assets.</b>Your domain is registered in your name, and your customer list is yours to take with you, whether you stay a client or not.</li>
@@ -2967,11 +2967,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <script>
   // Demo line: the call button only works once the text consent box is checked.
-  // DEMO_LINE_LIVE stays false until the toll-free number (data-tel on the button)
-  // is verified for texting. Set it to true to turn the button on.
-  // Dec 29, 2026: false, the toll-free number is off, so the whole demo box is hidden.
+  // TO BRING THE DEMO CALL BACK, once there is a new working number:
+  //   1. Put the new number in data-tel on the "Call the Demo Line" button (search for demoCall), like +15551234567.
+  //   2. Change DEMO_LINE_LIVE below to true. That shows the demo box and every piece marked class="demo-only".
+  //   3. Call it from a cell phone first and make sure the text comes back.
+  // Off since Dec 29, 2026.
   var DEMO_LINE_LIVE = false;
   (function () {
+    if (DEMO_LINE_LIVE) document.querySelectorAll('.demo-only').forEach(function (el) { el.hidden = false; });
     if (!DEMO_LINE_LIVE) { var demoBox = document.querySelector('.demo'); if (demoBox) demoBox.hidden = true; return; }
     var box = document.getElementById('demoConsent');
     var call = document.getElementById('demoCall');
